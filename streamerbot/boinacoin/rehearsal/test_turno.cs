@@ -4,11 +4,22 @@ using System.Collections.Generic;
 public enum Platform { Kick }
 public class EnsayoCPH
 {
+    private readonly Dictionary<string, object> args;
     public readonly List<string> Logs = new List<string>();
+    public EnsayoCPH(Dictionary<string, object> source) { args = source; }
+    public bool TryGetArg<T>(string key, out T valor)
+    {
+        object item;
+        if (args.TryGetValue(key, out item) && item is T)
+        { valor = (T)item; return true; }
+        valor = default(T); return false;
+    }
     public bool UserInGroup(string usuario, Platform p, string grupo) { return usuario == "otro_bot"; }
     public void LogInfo(string s) { Logs.Add(s); }
 }
-public partial class CPHInline { public readonly Dictionary<string, object> args = new Dictionary<string, object>(); public readonly EnsayoCPH CPH = new EnsayoCPH(); }
+public partial class CPHInline { public readonly Dictionary<string, object> args = new Dictionary<string, object>(); public readonly EnsayoCPH CPH;
+    public CPHInline() { CPH = new EnsayoCPH(args); }
+}
 public class Pruebas
 {
     private static int n;
