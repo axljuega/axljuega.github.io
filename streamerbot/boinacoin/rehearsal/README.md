@@ -6,6 +6,8 @@ Versión de ensayo para duplicar la acción en Streamer.bot, sin tocar la acció
 
 El [personaje, Archivo de la Boina y apodos](personaje-archivo-apodos.md) recoge las reglas de turno, la selección cerrada de frases, el silencio ante la duda y la demo de memoria para Kick y Discord. Distingue lo que ya se comprobó de lo que aún no está integrado. No cambia el comportamiento de este piloto ni habilita salida pública.
 
+[Prueba privada de la Pi por Tailscale](pi-tailscale.md): puente de ensayo para una escena ficticia; no sustituye la acción local ni está conectado al chat.
+
 ## En la cabina, fuera de directo
 
 1. Duplica la acción de menciones en el grupo de ensayo. Quita sus subacciones de envío, audio y modificaciones; **no** dupliques la acción activa con su trigger habilitado.
