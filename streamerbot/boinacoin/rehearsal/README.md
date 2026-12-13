@@ -2,6 +2,10 @@
 
 Versión de ensayo para duplicar la acción en Streamer.bot, sin tocar la acción actual del directo. El script `commands/cmd_mention.cs` ya no baja el repertorio v3 ni sortea 450 respuestas. Solo admite saludos completos; un agradecimiento o una mención sola no abren turno. Una pregunta acompañada de saludo no la intercepta este piloto. Se guarda una sola bienvenida durante ocho segundos, y una bienvenida aprobada por ID en cada ensayo. La única frase de salida coincide con `V4-H01` del catálogo candidato; las otras frases siguen como propuestas, fuera de este piloto.
 
+## Diseño y siguientes pruebas
+
+El [personaje, Archivo de la Boina y apodos](personaje-archivo-apodos.md) recoge las reglas de turno, la selección cerrada de frases, el silencio ante la duda y la demo de memoria para Kick y Discord. Distingue lo que ya se comprobó de lo que aún no está integrado. No cambia el comportamiento de este piloto ni habilita salida pública.
+
 ## En la cabina, fuera de directo
 
 1. Duplica la acción de menciones en el grupo de ensayo. Quita sus subacciones de envío, audio y modificaciones; **no** dupliques la acción activa con su trigger habilitado.
