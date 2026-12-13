@@ -14,8 +14,9 @@ public class CPHInline
 
     private string Arg(string key)
     {
-        if (!args.ContainsKey(key) || args[key] == null) return "";
-        return args[key].ToString();
+        object value;
+        if (!CPH.TryGetArg<object>(key, out value) || value == null) return "";
+        return value.ToString();
     }
 
     public bool Execute()
@@ -95,7 +96,9 @@ public sealed class BoinaTurno
             mensaje.TrimStart().StartsWith("!", StringComparison.Ordinal))
             return Pasar("entrada_ignorada");
 
-        string normal = Canon(mensaje);
+        string normal;
+        try { normal = Canon(mensaje); }
+        catch (ArgumentException) { return Pasar("texto_no_valido"); }
         if (!Saludos.Contains(normal))
             return Pasar(normal == "gracias" || normal == "muchas gracias"
                          ? "agradecimiento" : "sin_saludo_exacto");
