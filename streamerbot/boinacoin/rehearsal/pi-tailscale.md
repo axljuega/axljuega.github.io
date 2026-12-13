@@ -25,28 +25,35 @@ tailscale serve status
 curl -sS -X POST -w '\nHTTP %{http_code}\n' http://127.0.0.1:8765/ensayo/ascensor
 ```
 
-La llamada directa debe dar **403** porque no llega a través de Serve. Si el puerto 8443 no está usado por Serve y las reglas de acceso permiten tu prueba, inicia la publicación **privada**, en primer plano:
+La llamada directa debe dar **403** porque no llega a través de Serve. Si el puerto 8444 no está usado por Serve y las reglas de acceso permiten tu prueba, inicia la publicación **privada**, en primer plano:
 
 ```bash
-tailscale serve --https=8443 http://127.0.0.1:8765
+tailscale serve --https=8444 http://127.0.0.1:8765
 ```
 
 Si Tailscale pide habilitar HTTPS en la tailnet, decide desde tu cuenta antes de continuar. No usar Funnel ni cambiar reglas amplias para que funcione. [Documentación de Serve](https://tailscale.com/docs/reference/tailscale-cli/serve).
 
 ## 2. Windows: primero manual, luego cabina
 
-Desde un ordenador autorizado conectado a Tailscale, usa la URL HTTPS que imprime Serve, con el puerto 8443:
+Desde un ordenador autorizado conectado a Tailscale, usa la URL HTTPS que imprime Serve, con el puerto 8444:
 
 ```powershell
-curl.exe --max-time 2 -sS -X POST -w '\nHTTP %{http_code}\n' 'https://NOMBRE-QUE-IMPRIME-SERVE:8443/ensayo/ascensor'
+curl.exe --max-time 2 -sS -X POST -w '\nHTTP %{http_code}\n' 'https://NOMBRE-QUE-IMPRIME-SERVE:8444/ensayo/ascensor'
 ```
 
 El resultado esperado es `{"decision":"A"}`, `B`, `C` o `PASAR`. El cliente de ensayo nunca lo envía a Kick. Una identidad no autorizada no debe llegar al puente o debe recibir 403. No uses `-k` para saltarte TLS.
 
-Para probar desde la cuenta de Lauri, comparte **solo la Pi** y verifica primero que las reglas efectivas limiten su acceso a TCP 8443 (los permisos más amplios también pueden aplicar). Si no puedes garantizar ese alcance, para en la prueba con tu propia cuenta. Reinicia únicamente el puente, poniendo los dos logins autorizados separados por coma; acepta únicamente la identidad que Serve proporciona al backend local. [Compartir dispositivos](https://tailscale.com/docs/features/sharing) y [cabeceras de identidad de Serve](https://tailscale.com/docs/features/tailscale-serve). No pegues logins ni tokens en el repo.
+Para probar desde la cuenta de Lauri, comparte **solo la Pi** y verifica primero que las reglas efectivas limiten su acceso a TCP 8444 (los permisos más amplios también pueden aplicar). Si no puedes garantizar ese alcance, para en la prueba con tu propia cuenta. Reinicia únicamente el puente, poniendo los dos logins autorizados separados por coma; acepta únicamente la identidad que Serve proporciona al backend local. [Compartir dispositivos](https://tailscale.com/docs/features/sharing) y [cabeceras de identidad de Serve](https://tailscale.com/docs/features/tailscale-serve). No pegues logins ni tokens en el repo.
 
 Tras cinco llamadas manuales, conectar una acción **duplicada** de Streamer.bot solo al registro privado. Antes y después de la consulta comprobar turno; «Ahora no» anula incluso una respuesta válida que ya venga en camino. Error o latencia: reserva local si encaja y sigue el turno; si no, silencio. `PASAR` explícito nunca activa reserva. No transferir texto del chat ni publicar ni reproducir.
 
+## Resultado observado · 13 de diciembre de 2026
+
+- El 8443 ya tenía un listener; no se tocó. Serve arrancó en 8444.
+- Desde un equipo autorizado: una llamada devolvió `200` y el ID `A` en **1,739 s**. Esto verifica el recorrido privado hasta la Pi.
+- La tanda siguiente, cinco peticiones en serie, devolvió **5/5 `504 model_timeout`** (1,668–1,677 s de extremo a extremo). Es el plazo interno del puente (1,65 s), no una desconexión de Tailscale. No se midió cuánto habría tardado el modelo en completar esas peticiones.
+- **Decisión:** no activar la Pi para respuestas de la cabina. Mantener el repertorio local y el control de turno de Lauri. No ampliar permisos ni subir el plazo del directo para convertir estos fallos en respuestas tardías. Si se sigue midiendo, hacerlo aparte, sin Streamer.bot ni salidas públicas.
+
 ## Cerrar
 
-Detén el Serve de primer plano y el puente con Ctrl+C en sus respectivas pestañas. Si sigue registrada la ruta de ensayo en 8443, retírala con `tailscale serve --https=8443 off` y comprueba con `tailscale serve status`. No usar `reset`: podría quitar otras rutas. El servidor de la Pi queda únicamente en loopback. Si se compartió la Pi solo para esta prueba, revoca el acceso temporal al terminar.
+Detén el Serve de primer plano y el puente con Ctrl+C en sus respectivas pestañas. Si sigue registrada la ruta de ensayo en 8444, retírala con `tailscale serve --https=8444 off` y comprueba con `tailscale serve status`. No usar `reset`: podría quitar otras rutas. El servidor de la Pi queda únicamente en loopback. Si se compartió la Pi solo para esta prueba, revoca el acceso temporal al terminar.
