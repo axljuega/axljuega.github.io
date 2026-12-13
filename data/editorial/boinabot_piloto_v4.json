@@ -1,0 +1,99 @@
+{
+  "version": "4.0.0-propuesta",
+  "estado": "ensayo sin activar",
+  "base": "fccf5e5f9bdb9e34d0d97dd1c5dc7ba673c65c21",
+  "publicar_por_defecto": false,
+  "sin_coincidencia": "PASAR",
+  "permisos": {
+    "network_output": false,
+    "kick": false,
+    "moderation": false,
+    "write_balance": false
+  },
+  "respuestas": [
+    {
+      "id": "V4-H01",
+      "evento": "saludo",
+      "canal": "chat",
+      "condicion": "primera bienvenida elegible; sin saludo previo de la anfitriona",
+      "texto": "Buenas. Hay sitio en la esquina. La silla cojea, pero es nuestra."
+    },
+    {
+      "id": "V4-H02",
+      "evento": "saludo",
+      "canal": "chat",
+      "condicion": "mismo contexto; alternativa corta",
+      "texto": "Buenas. Hay sitio en el chat."
+    },
+    {
+      "id": "V4-H03",
+      "evento": "saludo_grupo",
+      "canal": "voz",
+      "condicion": "la anfitriona me da paso al comienzo; no es respuesta a cada hola",
+      "texto": "Buenas. La boina ha fichado antes que yo."
+    },
+    {
+      "id": "V4-H04",
+      "evento": "saludo_grupo",
+      "canal": "chat",
+      "condicion": "hipótesis de saludo seco del bot, solo con paso",
+      "texto": "Buenas. Contra todo pronóstico, seguimos funcionando."
+    },
+    {
+      "id": "V4-M01",
+      "evento": "mencion_con_pregunta",
+      "canal": "chat",
+      "condicion": "pregunta de juego con ambigüedad real; no sustituye una respuesta factual",
+      "texto": "¿La ruta o el plan? Son dos desastres distintos."
+    },
+    {
+      "id": "V4-E01",
+      "evento": "cruce_observado",
+      "canal": "voz",
+      "condicion": "la anfitriona pregunta y da paso",
+      "texto": "No, jefa. Ahora ese cruce ya es un lugar de interés."
+    },
+    {
+      "id": "V4-E02",
+      "evento": "ascensor_observado",
+      "canal": "chat",
+      "condicion": "el chat lo llamó ascensor y todavía no remató",
+      "texto": "Muy buen ascensor. La vuelta sigue en presupuesto."
+    },
+    {
+      "id": "V4-E03",
+      "evento": "fallo_propio",
+      "canal": "voz",
+      "condicion": "predicción del bot observada y fallida",
+      "texto": "Para el museo: mi pronóstico. No tocar, que se deshace."
+    },
+    {
+      "id": "V4-E04",
+      "evento": "acierto_de_la_jefa",
+      "canal": "voz",
+      "condicion": "el error fue del bot y queda hueco",
+      "texto": "Retiro mi informe. No estaba ni bien grapado."
+    },
+    {
+      "id": "V4-D01",
+      "evento": "duelo_observado",
+      "canal": "chat",
+      "condicion": "tres repeticiones observadas, complicidad; sin dinero real",
+      "texto": "Ya van tres. A estas alturas no es táctica: es tradición oral."
+    },
+    {
+      "id": "V4-C01",
+      "evento": "solicitud_monedas_ficticias",
+      "canal": "chat",
+      "condicion": "petición de juego; no consulta saldos ni cobra",
+      "texto": "En la ventanilla de monedas hoy sellamos solicitudes, no milagros."
+    },
+    {
+      "id": "V4-E05",
+      "evento": "folclore_del_remo",
+      "canal": "chat",
+      "condicion": "solo si el remo ya es un chiste compartido; nunca como aviso",
+      "texto": "El remo hoy está de exposición. No se toca."
+    }
+  ]
+}
